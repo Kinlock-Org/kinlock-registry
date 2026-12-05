@@ -23,6 +23,9 @@ In accordance with **Hard Rule 7 (Honest Wording)** and **Hard Rule 11 (Country-
 | `non-latin-japanese.json` | Non-Latin Unicode script | `display_name: "東京国際アカデミー (Tokyo International Academy Fixture)"` |
 | `rtl-arabic.json` | Right-to-Left (RTL) script | `display_name: "مدرسة القاهرة النموذجية للاختبار"` |
 | `diacritics-french.json` | Multi-word with diacritics | `display_name: "Lycée Français & Collège de Saint-Louis à Châteauneuf"` |
+| `spanish-accented.json` | Accented Latin (Spanish) | `display_name: "Colegio Nuestra Señora del Pilar"`, `country: "ES"` |
+| `portuguese-accented.json` | Accented Latin (Portuguese) | `display_name: "Imobiliária São João"`, `city: "São Paulo"`, `country: "PT"` |
+| `vietnamese-diacritics.json` | Stacked diacritics (Vietnamese) | `display_name: "Trường Quốc Tế Á Châu"`, `city: "Thành phố Hồ Chí Minh"`, `country: "VN"` |
 | `slug-exact-80-chars.json` | Maximum slug length limit | Exactly 80 characters: `ke-valid-boundary-school-slug-padding-segment-test-aaaaaaaaaaaaaaaaaaaaaaaaaaaaa` |
 
 All valid fixtures satisfy:
@@ -47,7 +50,7 @@ All valid fixtures satisfy:
 
 ## 4. Verification in Test Suite
 
-These fixtures are exercised in `scripts/boundary.test.ts` (and `scripts/registry.test.ts`), which asserts that:
+These fixtures are exercised in `scripts/boundary.test.ts`, `scripts/schema.test.ts` (and `scripts/registry.test.ts`), which asserts that:
 - Every valid fixture passes without errors.
 - Every invalid fixture fails and matches its exact expected rejection error pattern.
 - Canonical JSON serialization and `metaHash` remain stable across non-Latin and RTL Unicode encodings.
