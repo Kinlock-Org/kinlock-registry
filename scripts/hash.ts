@@ -15,15 +15,19 @@ function fail(message: string): never {
   process.exit(2);
 }
 
+/** A path deeper than this many segments is not a registry tree, so stop climbing. */
+const MAX_ANCESTOR_DEPTH = 64;
+
 /** The registry tree is the nearest ancestor holding `supported-countries.json`. */
 function findTree(start: string): string | undefined {
   let dir = start;
-  for (;;) {
+  for (let depth = 0; depth < MAX_ANCESTOR_DEPTH; depth++) {
     if (existsSync(join(dir, "supported-countries.json"))) return dir;
     const parent = dirname(dir);
     if (parent === dir) return undefined;
     dir = parent;
   }
+  return undefined;
 }
 
 const argument = process.argv[2];
